@@ -1,0 +1,44 @@
+{
+  "data": {
+    "dataset_source": "processed",
+    "processed_dir": "datasets/tabular/labelled/wine/processed",
+    "dataset_name": "Wine",
+    "test_size": 0.3,
+    "seed": 42,
+    "require_labels": false
+  },
+  "model": {
+    "model_name": "mlp_autoencoder",
+    "model_params": {
+      "max_epochs": 50,
+      "patience": 10,
+      "batch_size": 128,
+      "learning_rate": 0.001,
+      "device": "cpu"
+    }
+  },
+  "search": {
+    "initial_dims": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "max_recursion_depth": 2,
+    "max_dims_per_level": 10,
+    "min_interval_size": 2,
+    "score_column": "identifiability_score"
+  },
+  "runtime": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "output_dir": "outputs/mlp_wine",
+    "save_embeddings": true,
+    "verbose": true
+  }
+}
